@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Password Strength Checker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</head>
+<body>
+
+<h2>Password Strength Checker 🔐</h2>
+
+<form method="POST">
+    <input type="password" name="password" placeholder="Enter password" required>
+    <button type="submit">Check</button>
+</form>
+
+{% if remarks %}
+    <p style="color: {{ color }};">
+        Strength Score: {{ strength }} <br>
+        {{ remarks }}
+    </p>
+{% endif %}
+
+</body>
+</html>
